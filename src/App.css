@@ -1253,7 +1253,7 @@ body {
 /* 19항목 그리드 */
 .allergy-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
 
@@ -1270,6 +1270,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   padding: 9px 12px;
   background: var(--surface-2);
   border: 1.5px solid var(--border);
@@ -1532,7 +1533,7 @@ body {
   }
 
   .allergy-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2332,6 +2333,10 @@ body {
   height: 6px;
 }
 
+.no-meal-mobile {
+  display: none;
+}
+
 /* ── 모바일 반응형 (360px) ─────────────────────────────────── */
 @media (max-width: 480px) {
   .daily-menu-row2,
@@ -2347,5 +2352,325 @@ body {
   .allergy-matched-badge {
     font-size: 0.68rem;
     padding: 1px 6px;
+  }
+}
+
+/* ── 모바일 레이아웃 최적화 (폭 640px 이하) ────────────────── */
+@media (max-width: 640px) {
+  /* 4. 상단 헤더 & 컨트롤 */
+  .app-header {
+    position: static;
+  }
+
+  .header-inner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .header-brand {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .header-icon {
+    font-size: 1.45rem;
+  }
+
+  .app-title {
+    font-size: 1rem;
+  }
+
+  .app-subtitle {
+    font-size: 0.72rem;
+  }
+
+  .controls {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .allergy-toggle-label {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+
+  .allergy-toggle-text {
+    font-size: 0.75rem;
+  }
+
+  .month-selector select {
+    padding: 5px 22px 5px 8px;
+    font-size: 0.78rem;
+  }
+
+  .toggle-btn {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+  }
+
+  .header-auth {
+    margin-left: auto;
+    gap: 6px;
+  }
+
+  .header-username {
+    font-size: 0.76rem;
+    max-width: 90px;
+  }
+
+  .header-auth-btn {
+    padding: 5px 9px;
+    font-size: 0.76rem;
+  }
+
+  .app-main {
+    padding: 12px;
+  }
+
+  .main-top-legend {
+    margin-bottom: 12px;
+  }
+
+  .allergy-legend {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .allergy-legend-chip {
+    padding: 2px 8px;
+    font-size: 0.72rem;
+  }
+
+  /* 1. 월간 보기 */
+  .calendar-header,
+  .calendar-week {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .calendar-weekday {
+    padding: 8px 0;
+    font-size: 0.74rem;
+  }
+
+  .calendar-cell {
+    min-width: 0;
+    min-height: 58px;
+    padding: 6px 2px;
+  }
+
+  .calendar-cell > * {
+    min-width: 0;
+  }
+
+  .cell-top-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 0;
+    min-width: 0;
+  }
+
+  .cell-day {
+    min-width: 0;
+    width: 22px;
+    height: 22px;
+    font-size: 0.76rem;
+    margin-bottom: 0;
+  }
+
+  .cell-allergy-badge {
+    min-width: 0;
+    max-width: 100%;
+    padding: 1px 4px;
+    font-size: 0.58rem;
+  }
+
+  .cell-menu {
+    display: none;
+  }
+
+  .calendar-cell.cell-allergy-match,
+  .calendar-cell.has-allergy-match {
+    background: #FFF0F0;
+    border-color: #FEB2B2;
+  }
+
+  /* 2. 주간 보기 */
+  .week-nav {
+    padding: 10px 12px;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .week-nav .nav-btn,
+  .day-nav .nav-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .week-range {
+    font-size: 0.82rem;
+    min-width: 0;
+  }
+
+  .week-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .week-col {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 12px;
+  }
+
+  .week-col-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+
+  .week-day {
+    font-size: 1.05rem;
+  }
+
+  .week-day-alert-badge {
+    margin-top: 0;
+    margin-left: auto;
+  }
+
+  .week-menu-item {
+    white-space: normal;
+    overflow: visible;
+  }
+
+  .week-menu-item,
+  .week-menu-row1,
+  .week-menu-row2 {
+    min-width: 0;
+  }
+
+  .week-menu-name {
+    min-width: 0 !important;
+    word-break: keep-all !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .no-meal-pc {
+    display: none;
+  }
+
+  .no-meal-mobile {
+    display: inline;
+  }
+
+  .week-col .no-meal {
+    padding: 4px 0;
+  }
+
+  /* 3. 일간 보기 & 메뉴 상세 화면 */
+  .daily-view {
+    max-width: 100%;
+  }
+
+  .day-nav {
+    padding: 10px 12px;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .day-title {
+    font-size: 0.92rem;
+    min-width: 0;
+    word-break: keep-all;
+  }
+
+  .daily-menu-item,
+  .daily-menu-row1,
+  .daily-menu-left,
+  .daily-menu-row2,
+  .meal-detail-item,
+  .meal-detail-row1,
+  .meal-detail-item-left,
+  .meal-detail-row2 {
+    min-width: 0;
+  }
+
+  .daily-menu-row2,
+  .meal-detail-row2 {
+    padding-left: 0;
+  }
+
+  .menu-name,
+  .meal-detail-item-name {
+    min-width: 0 !important;
+    word-break: keep-all !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .allergy-chip {
+    white-space: normal;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .meal-detail-modal-overlay {
+    padding: 12px;
+  }
+
+  .meal-detail-modal {
+    max-height: 90vh;
+    border-radius: var(--r-lg);
+  }
+
+  .meal-detail-header {
+    padding: 14px 16px 12px;
+    gap: 8px;
+  }
+
+  .meal-detail-header-text,
+  .meal-detail-alert-text {
+    min-width: 0;
+  }
+
+  .meal-detail-title {
+    font-size: 1rem;
+    word-break: keep-all;
+  }
+
+  .meal-detail-list {
+    padding: 12px 14px;
+  }
+
+  /* 5. 알레르기 선택 화면 */
+  .fullscreen-overlay {
+    padding: 20px 12px 40px;
+  }
+
+  .allergy-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .allergy-item {
+    min-width: 0;
+    padding: 8px 10px;
+  }
+
+  .allergy-name {
+    min-width: 0;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .mypage-wrap {
+    padding: 16px 12px 40px;
   }
 }

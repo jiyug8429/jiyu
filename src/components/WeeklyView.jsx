@@ -164,7 +164,10 @@ function WeeklyView({
                   })}
                 </ul>
               ) : (
-                <p className="no-meal">-</p>
+                <p className="no-meal">
+                  <span className="no-meal-pc">-</span>
+                  <span className="no-meal-mobile">급식 없음</span>
+                </p>
               )}
             </div>
           );
